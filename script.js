@@ -141,3 +141,92 @@ if ("IntersectionObserver" in window) {
         element.classList.add("reveal", "active");
     });
 }
+
+
+/* =================================
+   SUPABASE PORTFOLIO VIEW COUNTER
+   Counts one view per browser tab session.
+   Refreshes the displayed total every 5 seconds.
+================================= */
+
+(() => {
+    // Public project URL and publishable key.
+    // Never put a Supabase secret/service-role key in frontend code.
+    const SUPABASE_URL = "https://jakkrfersfazdiewsmakr.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_v-T5Art40Zp5HoKgKM3iZQ_dNM-FTTV";
+
+    const viewElement = document.getElementById("totalViews");
+    const sessionKey = "sudeera_portfolio_view_counted_v1";
+
+    if (!viewElement) return;
+
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        console.error("Supabase client could not be loaded. Check your internet connection.");
+        viewElement.textContent = "—";
+        return;
+    }
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+    function displayViewCount(value) {
+        const count = Number(value);
+        if (Number.isFinite(count) && count >= 0) {
+            viewElement.textContent = count.toLocaleString();
+        }
+    }
+
+    async function fetchPortfolioViews() {
+        const { data, error } = await supabaseClient.rpc("get_portfolio_views");
+
+        if (error) {
+            console.error("Could not load portfolio views:", error.message);
+            return;
+        }
+
+        displayViewCount(data);
+    }
+
+    async function registerPortfolioView() {
+        let alreadyCounted = false;
+
+        try {
+            alreadyCounted = sessionStorage.getItem(sessionKey) === "true";
+        } catch (storageError) {
+            // If browser storage is blocked, still try to display the total.
+            console.warn("Session storage is unavailable:", storageError);
+        }
+
+        if (alreadyCounted) {
+            await fetchPortfolioViews();
+            return;
+        }
+
+        const { data, error } = await supabaseClient.rpc("increment_portfolio_views");
+
+        if (error) {
+            console.error("Could not record portfolio view:", error.message);
+            await fetchPortfolioViews();
+            return;
+        }
+
+        displayViewCount(data);
+
+        try {
+            sessionStorage.setItem(sessionKey, "true");
+        } catch (storageError) {
+            console.warn("Could not save the session view marker:", storageError);
+        }
+    }
+
+    // Count this tab's first visit, then keep the visible total fresh.
+    registerPortfolioView();
+    window.setInterval(fetchPortfolioViews, 5000);
+
+    // Refresh immediately when the visitor returns to the tab.
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) fetchPortfolioViews();
+    });
+})();
