@@ -141,27 +141,3 @@ if ("IntersectionObserver" in window) {
         element.classList.add("reveal", "active");
     });
 }
-
-
-/* =================================
-   CONTACT FORM - OPEN EMAIL CLIENT
-================================= */
-
-const contactForm = document.getElementById("contactForm");
-
-if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        const formData = new FormData(contactForm);
-        const name = String(formData.get("name") || "").trim();
-        const senderEmail = String(formData.get("email") || "").trim();
-        const subject = String(formData.get("subject") || "Portfolio contact message").trim();
-        const message = String(formData.get("message") || "").trim();
-
-        const body = `Name: ${name}\nEmail: ${senderEmail}\n\nMessage:\n${message}`;
-        const mailtoLink = `mailto:sudeerasupunkumara@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-        window.location.href = mailtoLink;
-    });
-}
