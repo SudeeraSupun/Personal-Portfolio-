@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description" content="Personal portfolio of Sudeera Supun, ICT Undergraduate Student.">
+    <meta name="author" content="Sudeera Supun">
 
     <title>Sudeera Supun | Portfolio</title>
 
@@ -23,16 +25,16 @@
 
             <a href="#home" class="logo" aria-label="Sudeera Supun - Home">
                 <img src="images/panda-logo.png" alt="Sudeera Supun Angry Panda Logo">
-                <span>SUDEERA</span>
+                <!--<span>SUDEERA</span>-->
             </a>
 
             <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Journey</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#education">JOURNEY</a></li>
+                <li><a href="#skills">SKILLS</a></li>
+                <li><a href="#projects">PROJECTS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
             </ul>
 
             <button class="menu-btn"
@@ -84,7 +86,7 @@
             <!-- Hero social links -->
             <div class="hero-social-row">
                 <div class="hero-social-links" aria-label="Social media links">
-                    <a href="https://github.com/" target="_blank"
+                    <a href="https://github.com/SudeeraSupun" target="_blank"
                        rel="noopener noreferrer" aria-label="GitHub"
                        title="GitHub">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -92,19 +94,11 @@
                         </svg>
                     </a>
 
-                    <a href="https://www.linkedin.com/" target="_blank"
+                    <a href="https://www.linkedin.com/in/sudeera-supun-61a342366/" target="_blank"
                        rel="noopener noreferrer" aria-label="LinkedIn"
                        title="LinkedIn">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.96V9.33h2.97v9.57ZM6.45 8.02a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.45 10.88h-2.96v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.64V9.33h2.84v1.31h.04c.4-.75 1.36-1.54 2.8-1.54 3 0 3.58 1.98 3.58 4.55v5.25Z"/>
-                        </svg>
-                    </a>
-
-                    <a href="https://x.com/" target="_blank"
-                       rel="noopener noreferrer" aria-label="X"
-                       title="X">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="currentColor" d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.38L5.6 22H2.45l7.25-8.28L1.8 2h6.4l4.43 6.75L18.9 2Zm-1.1 18h1.73L7.27 3.89H5.41L17.8 20Z"/>
                         </svg>
                     </a>
 
@@ -274,6 +268,7 @@
                 </div>
 
                 <div class="education-timeline">
+
                     <div class="timeline-item current">
                         <span class="timeline-marker" aria-hidden="true"></span>
                         <div class="timeline-content">
@@ -283,6 +278,27 @@
                             <span class="education-tag">BICT (Hons)</span>
                         </div>
                     </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                            <p class="timeline-status">G.C.E. ADVANCED LEVEL · 2023</p>
+                            <h4>Advanced Level – Technology Stream</h4>
+                            <p class="timeline-place">Anamaduwa National College · Sri Lanka</p>
+                            <span class="education-tag">Technology Stream</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                            <p class="timeline-status">G.C.E. ORDINARY LEVEL · 2020</p>
+                            <h4>Ordinary Level</h4>
+                            <p class="timeline-place">Andigama Central College · Sri Lanka</p>
+                            <span class="education-tag">G.C.E. O/L</span>
+                        </div>
+                    </div>
+
                 </div>
             </article>
 
@@ -427,12 +443,17 @@
     <!-- Projects Section -->
     <section id="projects" class="section projects-section">
 
-        <h2>My Projects</h2>
+        <div class="skills-heading projects-heading">
+            <div>
+                <p class="skills-eyebrow">04  PROJECT SHOWCASE</p>
+                <h2>My <span>Projects</span></h2>
+            </div>
+            <p class="skills-heading-note">
+                Selected academic and personal projects, built through learning and practice.
+            </p>
+        </div>
 
-        <p class="section-subtitle">
-            Here are some of my academic and personal projects.
-        </p>
-
+        <div class="projects-panel">
         <div class="projects-container">
 
             <!-- PROJECT 01: HOTEL MANAGEMENT SYSTEM -->
@@ -463,9 +484,9 @@
                         <span>.NET Framework 4.8</span>
                         <span>SQL Server / LocalDB</span>
                     </div>
-                    <a href="https://github.com/Thenuka-Dissanayaka/Hotel-Management-System-CSharp"
+                    <a href="https://github.com/SudeeraSupun"
                        class="project-btn" target="_blank" rel="noopener noreferrer">
-                        View on GitHub <span aria-hidden="true">↗</span>
+                        Explore My GitHub Profile <span aria-hidden="true">↗</span>
                     </a>
                     <p class="project-note">
                         Cover artwork is a visual representation of the project,
@@ -504,7 +525,7 @@
                         <span>LDR</span>
                         <span>ST7735 TFT</span>
                     </div>
-                    <a href="https://github.com/Thenuka-Dissanayaka"
+                    <a href="https://github.com/SudeeraSupun"
                        class="project-btn" target="_blank" rel="noopener noreferrer">
                         Visit GitHub Profile <span aria-hidden="true">↗</span>
                     </a>
@@ -565,6 +586,7 @@
 
 
         </div>
+        </div>
 
     </section>
 
@@ -572,14 +594,17 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
 
-        <div class="section-title">
-
-            <h2>Contact Me</h2>
-
-            <p>Get in touch with me</p>
-
+        <div class="skills-heading contact-heading">
+            <div>
+                <p class="skills-eyebrow">05  LET'S CONNECT</p>
+                <h2>Contact <span>Me</span></h2>
+            </div>
+            <p class="skills-heading-note">
+                Have a question, idea or opportunity? I would be happy to hear from you.
+            </p>
         </div>
 
+        <div class="contact-panel">
         <div class="contact-container">
 
             <div class="contact-info">
@@ -603,24 +628,30 @@
                     <strong>Location:</strong> Sri Lanka
                 </p>
 
-                <div class="social-links">
+                <div class="social-links contact-social-links">
 
-                    <a href="https://www.linkedin.com/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        LinkedIn
+                    <a href="https://www.linkedin.com/in/sudeera-supun-61a342366/" target="_blank"
+                       rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.4H7v11.2H3.4V9.4Zm5.8 0h3.4v1.5h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.3 4.3 5.3v6.3h-3.6V15c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.7H9.2V9.4Z"/>
+                        </svg>
+                        <span>LinkedIn</span>
                     </a>
 
-                    <a href="https://github.com/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        GitHub
+                    <a href="https://github.com/SudeeraSupun" target="_blank"
+                       rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.7 1 .7 2v3c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/>
+                        </svg>
+                        <span>GitHub</span>
                     </a>
 
-                    <a href="https://www.facebook.com/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Facebook
+                    <a href="mailto:sudeerasupunkumara@gmail.com"
+                       aria-label="Email" title="Email">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 5.5h18A1.5 1.5 0 0 1 22.5 7v10a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 17V7A1.5 1.5 0 0 1 3 5.5Zm9 7.1 8.1-5.3H3.9l8.1 5.3Zm0 2.1L3.5 9.2V17h17V9.2L12 14.7Z"/>
+                        </svg>
+                        <span>Email</span>
                     </a>
 
                 </div>
@@ -666,6 +697,7 @@
             </form>
 
         </div>
+        </div>
 
     </section>
 
@@ -688,33 +720,31 @@
 
             <div class="footer-links">
 
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#education">Journey</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
+                <a href="#home">HOME</a>
+                <a href="#about">ABOUT</a>
+                <a href="#education">JOURNEY</a>
+                <a href="#skills">SKILLS</a>
+                <a href="#projects">PROJECTS</a>
+                <a href="#contact">CONTACT</a>
 
             </div>
 
             <div class="footer-social">
 
-                <a href="https://www.linkedin.com/"
+                <a href="https://www.linkedin.com/in/sudeera-supun-61a342366/"
                    target="_blank"
                    rel="noopener noreferrer">
                     LinkedIn
                 </a>
 
-                <a href="https://github.com/"
+                <a href="https://github.com/SudeeraSupun"
                    target="_blank"
                    rel="noopener noreferrer">
                     GitHub
                 </a>
 
-                <a href="https://www.facebook.com/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Facebook
+                <a href="mailto:sudeerasupunkumara@gmail.com" aria-label="Email" title="Email">
+                    Email
                 </a>
 
             </div>
