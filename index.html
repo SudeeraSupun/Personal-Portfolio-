@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Personal portfolio of Sudeera Supun, ICT Undergraduate Student.">
+
+    <title>Sudeera Supun | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fixed Purple Neon Background -->
+    <div class="fixed-background" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <a href="#home" class="logo" aria-label="Sudeera Supun - Home">
+                <img src="images/panda-logo.png" alt="Sudeera Supun Angry Panda Logo">
+                <span>SUDEERA</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#education">JOURNEY</a></li>
+                <li><a href="#skills">SKILLS</a></li>
+                <li><a href="#projects">PROJECTS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+
+            <button class="menu-btn"
+                    type="button"
+                    onclick="toggleMenu()"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+        </nav>
+    </header>
+
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+
+        <div class="hero-text">
+
+            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hello, I'm <span>Sudeera Supun</span></h1>
+
+            <h2>ICT Undergraduate Student</h2>
+
+            <p>
+                I am an undergraduate student passionate about
+                technology, programming and web development.
+            </p>
+
+            <!-- Hero action buttons -->
+            <div class="hero-actions">
+                <a href="#projects" class="btn hero-btn-primary">
+                    Explore My Work
+                    <span class="button-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a href="#contact" class="btn hero-btn-outline">
+                    Let's Connect
+                    <span class="button-link-icon" aria-hidden="true">↗</span>
+                </a>
+
+                <a href="resume.pdf" class="btn hero-btn-resume"
+                   target="_blank" rel="noopener noreferrer">
+                    View My Resume
+                    <span class="resume-label">CV</span>
+                </a>
+            </div>
+
+            <!-- Hero social links -->
+            <div class="hero-social-row">
+                <div class="hero-social-links" aria-label="Social media links">
+                    <a href="https://github.com/" target="_blank"
+                       rel="noopener noreferrer" aria-label="GitHub"
+                       title="GitHub">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.25 3.7 1.7.1-.72.4-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+                        </svg>
+                    </a>
+
+                    <a href="https://www.linkedin.com/" target="_blank"
+                       rel="noopener noreferrer" aria-label="LinkedIn"
+                       title="LinkedIn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.96V9.33h2.97v9.57ZM6.45 8.02a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.45 10.88h-2.96v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.64V9.33h2.84v1.31h.04c.4-.75 1.36-1.54 2.8-1.54 3 0 3.58 1.98 3.58 4.55v5.25Z"/>
+                        </svg>
+                    </a>
+
+                    <a href="https://x.com/" target="_blank"
+                       rel="noopener noreferrer" aria-label="X"
+                       title="X">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="currentColor" d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.38L5.6 22H2.45l7.25-8.28L1.8 2h6.4l4.43 6.75L18.9 2Zm-1.1 18h1.73L7.27 3.89H5.41L17.8 20Z"/>
+                        </svg>
+                    </a>
+
+                    <a href="mailto:sudeerasupunkumara@gmail.com"
+                       aria-label="Email" title="Email">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 3.1-7.05 5.2a.95.95 0 0 1-1.1 0L4.4 7.1a.9.9 0 1 1 1.07-1.45L12 10.4l6.53-4.75A.9.9 0 0 1 19.6 7.1Z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <span class="social-caption">Find me around the web</span>
+            </div>
+
+            <p class="hero-opportunity">
+                <span class="opportunity-dot" aria-hidden="true"></span>
+                Open to learning opportunities and collaboration
+            </p>
+
+        </div>
+
+        <div class="profile">
+            <img src="profile.jpg" alt="Sudeera Supun Profile Photo">
+        </div>
+
+    </section>
+
+    <!-- Scroll to Explore -->
+    <a href="#about" class="scroll-explore" aria-label="Scroll to explore">
+        <span class="scroll-line"></span>
+        <span>SCROLL TO EXPLORE</span>
+    </a>
+
+
+    <!-- Portfolio Statistics - placed directly above About -->
+    <section id="statistics" class="statistics-section" aria-label="Portfolio statistics">
+        <div class="statistics-card">
+            <div class="statistics-eye-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img">
+                    <path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+            </div>
+
+            <div class="statistics-copy">
+                <p class="statistics-label">PORTFOLIO STATISTICS</p>
+                <h2 id="totalViews">—</h2>
+                <p class="statistics-description">Total Portfolio Views</p>
+            </div>
+
+            <div class="statistics-trend" aria-hidden="true">
+                <svg viewBox="0 0 120 70">
+                    <path d="M5 55 L30 39 L48 47 L78 18 L96 9" />
+                    <path d="M78 9 H96 V27" />
+                </svg>
+            </div>
+        </div>
+        <p class="statistics-note">Visitor analytics can be connected to display your actual portfolio views.</p>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+
+        <div class="about-heading">
+            <div>
+                <p class="about-eyebrow">01  PERSONAL PROFILE</p>
+                <h2>About <span>Me</span></h2>
+            </div>
+            <p class="about-heading-note">
+                A little about the person behind the projects.
+            </p>
+        </div>
+
+        <div class="about-panel">
+
+            <div class="about-photo-card">
+                <div class="about-photo-label">PERSONAL PROFILE // SUDEERA SUPUN</div>
+                <div class="about-photo-frame">
+                    <img src="profile.jpg" alt="Sudeera Supun">
+                </div>
+            </div>
+
+            <div class="about-content">
+                <p class="about-kicker">
+                    <span aria-hidden="true">✳</span>
+                    GET TO KNOW ME
+                </p>
+
+                <h3>Curious mind. <span>Creative builder.</span></h3>
+
+                <p class="about-description">
+                    I am an undergraduate student at the University of Vavuniya,
+                    following a Bachelor of Information Communication Technology
+                    degree. I enjoy exploring technology, programming and creating
+                    useful digital experiences.
+                </p>
+
+                <p class="about-description">
+                    I am continuously developing my skills through academic work
+                    and personal projects, learning new tools and turning ideas
+                    into practical solutions. I am always interested in learning,
+                    improving and collaborating on meaningful projects.
+                </p>
+
+                <div class="about-info-grid">
+
+                    <div class="about-info-item">
+                        <span class="about-info-icon" aria-hidden="true">⌖</span>
+                        <div>
+                            <span class="about-info-label">BASED IN</span>
+                            <strong>Sri Lanka</strong>
+                        </div>
+                    </div>
+
+                    <div class="about-info-item">
+                        <span class="about-info-icon" aria-hidden="true">⌘</span>
+                        <div>
+                            <span class="about-info-label">STUDYING</span>
+                            <strong>BICT Undergraduate</strong>
+                        </div>
+                    </div>
+
+                    <div class="about-info-item">
+                        <span class="about-info-icon" aria-hidden="true">◎</span>
+                        <div>
+                            <span class="about-info-label">INTERESTS</span>
+                            <strong>Technology &amp; Programming</strong>
+                        </div>
+                    </div>
+
+                    <div class="about-info-item">
+                        <span class="about-info-icon" aria-hidden="true">↗</span>
+                        <div>
+                            <span class="about-info-label">STATUS</span>
+                            <strong>Open to Opportunities</strong>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Education & Learning Journey -->
+    <section id="education" class="journey-section">
+
+        <div class="journey-heading">
+            <div>
+                <p class="journey-eyebrow">02  MY PROGRESSION</p>
+                <h2>My <span>Journey</span></h2>
+            </div>
+            <p class="journey-heading-note">
+                Education, self-learning and the skills I am developing.
+            </p>
+        </div>
+
+        <div class="journey-grid">
+
+            <!-- Education Card -->
+            <article class="journey-card education-card">
+                <div class="journey-card-title">
+                    <span class="journey-title-icon" aria-hidden="true">⌘</span>
+                    <h3>Education</h3>
+                </div>
+
+                <div class="education-timeline">
+                    <div class="timeline-item current">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-content">
+                            <p class="timeline-status">CURRENT STUDIES</p>
+                            <h4>Bachelor of Information Communication Technology (Hons)</h4>
+                            <p class="timeline-place">University of Vavuniya · Sri Lanka</p>
+                            <span class="education-tag">BICT (Hons)</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Current Learning Path Card -->
+            <article class="journey-card learning-card">
+                <div class="journey-card-title">
+                    <span class="journey-title-icon learning-icon" aria-hidden="true">»</span>
+                    <h3>Current Learning Path</h3>
+                </div>
+
+                <div class="learning-list">
+
+                    <div class="learning-item">
+                        <span class="learning-item-icon flutter-icon" aria-hidden="true">F</span>
+                        <div class="learning-item-content">
+                            <h4>Flutter &amp; Dart Development</h4>
+                            <p>Learning cross-platform mobile app development with Flutter and Dart.</p>
+                        </div>
+                        <span class="learning-arrow" aria-hidden="true">↗</span>
+                    </div>
+
+                    <div class="learning-item">
+                        <span class="learning-item-icon design-icon" aria-hidden="true">◇</span>
+                        <div class="learning-item-content">
+                            <h4>UI/UX Design</h4>
+                            <p>Exploring user interface design, user experience and prototyping.</p>
+                        </div>
+                        <span class="learning-arrow" aria-hidden="true">↗</span>
+                    </div>
+
+                    <div class="learning-item">
+                        <span class="learning-item-icon data-icon" aria-hidden="true">▦</span>
+                        <div class="learning-item-content">
+                            <h4>Data Analysis</h4>
+                            <p>Developing skills in data preparation, analysis and visualization.</p>
+                        </div>
+                        <span class="learning-arrow" aria-hidden="true">↗</span>
+                    </div>
+
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+
+        <div class="skills-heading">
+            <div>
+                <p class="skills-eyebrow">03  TECHNICAL LOADOUT</p>
+                <h2>My <span>Skills</span></h2>
+            </div>
+            <p class="skills-heading-note">
+                Technologies and tools I use to learn, build and create.
+            </p>
+        </div>
+
+        <div class="skills-panel">
+
+            <div class="skills-intro">
+                <span class="skills-orbit-icon" aria-hidden="true">✳</span>
+                <div>
+                    <h3>Tools of my trade.</h3>
+                    <p>
+                        A growing toolkit built through university studies,
+                        hands-on practice and personal projects.
+                    </p>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+
+                <article class="skill-card">
+                    <span class="skill-symbol" aria-hidden="true">HTML</span>
+                    <div class="skill-details">
+                        <h4>HTML</h4>
+                        <p>Web Structure</p>
+                    </div>
+                    <span class="skill-category">FRONTEND</span>
+                </article>
+
+                <article class="skill-card">
+                    <span class="skill-symbol" aria-hidden="true">CSS</span>
+                    <div class="skill-details">
+                        <h4>CSS</h4>
+                        <p>Web Styling</p>
+                    </div>
+                    <span class="skill-category">FRONTEND</span>
+                </article>
+
+                <article class="skill-card">
+                    <span class="skill-symbol skill-js" aria-hidden="true">JS</span>
+                    <div class="skill-details">
+                        <h4>JavaScript</h4>
+                        <p>Web Interactivity</p>
+                    </div>
+                    <span class="skill-category">FRONTEND</span>
+                </article>
+
+                <article class="skill-card">
+                    <span class="skill-symbol skill-csharp" aria-hidden="true">C#</span>
+                    <div class="skill-details">
+                        <h4>C#</h4>
+                        <p>Application Programming</p>
+                    </div>
+                    <span class="skill-category">PROGRAMMING</span>
+                </article>
+
+                <article class="skill-card">
+                    <span class="skill-symbol skill-java" aria-hidden="true">JAVA</span>
+                    <div class="skill-details">
+                        <h4>Java</h4>
+                        <p>Object-Oriented Programming</p>
+                    </div>
+                    <span class="skill-category">PROGRAMMING</span>
+                </article>
+
+                <article class="skill-card">
+                    <span class="skill-symbol skill-db" aria-hidden="true">DB</span>
+                    <div class="skill-details">
+                        <h4>Database</h4>
+                        <p>Data Management</p>
+                    </div>
+                    <span class="skill-category">DATABASE</span>
+                </article>
+
+            </div>
+
+            <div class="skills-footer-note">
+                <span class="skills-live-dot" aria-hidden="true"></span>
+                Always learning. Always building.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects-section">
+
+        <h2>My Projects</h2>
+
+        <p class="section-subtitle">
+            Here are some of my academic and personal projects.
+        </p>
+
+        <div class="projects-container">
+
+            <!-- PROJECT 01: HOTEL MANAGEMENT SYSTEM -->
+            <article class="project-card">
+                <div class="project-image-wrap">
+                    <img src="images/hotel-management.png" alt="Hotel Management System project cover" loading="lazy">
+                    <span class="project-number">01 / DESKTOP APPLICATION</span>
+                </div>
+                <div class="project-info">
+                    <p class="project-kicker">C# DESKTOP DEVELOPMENT</p>
+                    <h3>Hotel Management System</h3>
+                    <p>
+                        A desktop-based application developed to organize daily hotel operations
+                        through a centralized management system. It provides modules for
+                        administrator, customer, room and booking management, together with
+                        an admin dashboard.
+                    </p>
+                    <div class="project-features">
+                        <span>Admin Management</span>
+                        <span>Customer Records</span>
+                        <span>Room Management</span>
+                        <span>Booking Management</span>
+                        <span>Admin Dashboard</span>
+                    </div>
+                    <div class="project-tech">
+                        <span>C#</span>
+                        <span>Windows Forms</span>
+                        <span>.NET Framework 4.8</span>
+                        <span>SQL Server / LocalDB</span>
+                    </div>
+                    <a href="https://github.com/Thenuka-Dissanayaka/Hotel-Management-System-CSharp"
+                       class="project-btn" target="_blank" rel="noopener noreferrer">
+                        View on GitHub <span aria-hidden="true">↗</span>
+                    </a>
+                    <p class="project-note">
+                        Cover artwork is a visual representation of the project,
+                        not a screenshot captured from the running application.
+                    </p>
+                </div>
+            </article>
+
+            <!-- PROJECT 02: FLORA SENCE -->
+            <article class="project-card">
+                <div class="project-image-wrap">
+                    <img src="images/flora-sence.png" alt="Flora Sence Smart Plant Emotion Communicator project cover" loading="lazy">
+                    <span class="project-number">02 / IoT PROJECT</span>
+                </div>
+                <div class="project-info">
+                    <p class="project-kicker">SMART PLANT CARE · IoT</p>
+                    <h3>Flora Sence – Smart Plant Emotion Communicator</h3>
+                    <p>
+                        An interactive IoT-based plant-care prototype that monitors soil moisture,
+                        temperature, humidity and light. It translates sensor readings into simple
+                        plant emotions such as Happy, Sad, Hot, Cold and light-related conditions,
+                        helping users understand when a plant needs attention.
+                    </p>
+                    <div class="project-features">
+                        <span>Live Sensor Monitoring</span>
+                        <span>Plant Emotion Display</span>
+                        <span>Wi-Fi Web Dashboard</span>
+                        <span>Touch Interaction</span>
+                        <span>RGB LED &amp; Buzzer Alerts</span>
+                    </div>
+                    <div class="project-tech">
+                        <span>ESP32-S3</span>
+                        <span>Arduino C++</span>
+                        <span>DHT22</span>
+                        <span>Soil Moisture Sensor</span>
+                        <span>LDR</span>
+                        <span>ST7735 TFT</span>
+                    </div>
+                    <a href="https://github.com/Thenuka-Dissanayaka"
+                       class="project-btn" target="_blank" rel="noopener noreferrer">
+                        Visit GitHub Profile <span aria-hidden="true">↗</span>
+                    </a>
+                    <p class="project-note">
+                        Cover artwork is a visual representation of the project; live sensor readings
+                        and the web dashboard depend on the ESP32 device.
+                    </p>
+                </div>
+            </article>
+
+            <!-- PROJECT 03: RESERVED FOR THE NEXT PROJECT. Replace this card when ready. -->
+            <article class="project-card project-card-placeholder">
+                <div class="project-placeholder-visual">
+                    <div class="placeholder-orbit" aria-hidden="true"></div>
+                    <div class="placeholder-plus" aria-hidden="true">+</div>
+                    <p>PROJECT 03</p>
+                    <h3>Your Next Project</h3>
+                    <span>COMING SOON</span>
+                </div>
+                <div class="project-info">
+                    <p class="project-kicker">NEXT BUILD</p>
+                    <h3>New Project Coming Soon</h3>
+                    <p>
+                        This space is reserved for your next project. Add its cover image,
+                        description and technologies here when you are ready.
+                    </p>
+                    <div class="project-tech"><span>To be added</span></div>
+                    <span class="project-placeholder-label">Project details will be added here.</span>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+
+        <div class="section-title">
+
+            <h2>Contact Me</h2>
+
+            <p>Get in touch with me</p>
+
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+
+                <h3>Let's Talk</h3>
+
+                <p>
+                    Feel free to contact me for any
+                    questions or opportunities.
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+
+                    <a href="mailto:sudeerasupunkumara@gmail.com">
+                        sudeerasupunkumara@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Location:</strong> Sri Lanka
+                </p>
+
+                <div class="social-links">
+
+                    <a href="https://www.linkedin.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        LinkedIn
+                    </a>
+
+                    <a href="https://github.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Facebook
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Contact Form -->
+            <form class="contact-form" id="contactForm">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="subject"
+                    placeholder="Subject"
+                    required
+                >
+
+                <textarea
+                    name="message"
+                    placeholder="Your Message"
+                    rows="6"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Back To Top Button -->
+    <button id="backToTop" type="button" title="Go to Top"
+            aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h2>Sudeera Supun</h2>
+
+            <p>ICT Undergraduate Student</p>
+
+            <div class="footer-links">
+
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#education">Journey</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+            <div class="footer-social">
+
+                <a href="https://www.linkedin.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+
+                <a href="https://github.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Facebook
+                </a>
+
+            </div>
+
+            <p class="copyright">
+                © <span id="year"></span> Sudeera Supun.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
