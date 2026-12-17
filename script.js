@@ -1,7 +1,3 @@
-/* =================================
-   MOBILE NAVIGATION
-================================= */
-
 function toggleMenu() {
     const navLinks = document.getElementById("navLinks");
     const menuButton = document.querySelector(".menu-btn");
