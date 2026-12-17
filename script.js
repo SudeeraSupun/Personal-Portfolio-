@@ -66,7 +66,7 @@ if (backToTop) {
    PORTFOLIO STATISTICS COUNTER
 ================================= */
 
-const counters = document.querySelectorAll(".counter");
+const counters = document.querySelectorAll(".counter:not(#totalViews)");
 
 function showCounterFinalValue(counter) {
     const target = Number(counter.dataset.target);
@@ -152,13 +152,18 @@ if ("IntersectionObserver" in window) {
 (() => {
     // Public project URL and publishable key.
     // Never put a Supabase secret/service-role key in frontend code.
-    const SUPABASE_URL = "https://jakkrfersfazdiewsmakr.supabase.co";
+    const SUPABASE_URL = "https://jakrfersfazdiewsmakr.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_v-T5Art40Zp5HoKgKM3iZQ_dNM-FTTV";
 
     const viewElement = document.getElementById("totalViews");
     const sessionKey = "sudeera_portfolio_view_counted_v1";
 
-    if (!viewElement) return;
+    if (!viewElement) {
+        console.error("Total Views element (#totalViews) was not found in index.html.");
+        return;
+    }
+
+    viewElement.textContent = "Loading...";
 
     if (!window.supabase || typeof window.supabase.createClient !== "function") {
         console.error("Supabase client could not be loaded. Check your internet connection.");
@@ -179,14 +184,18 @@ if ("IntersectionObserver" in window) {
     }
 
     async function fetchPortfolioViews() {
-        const { data, error } = await supabaseClient.rpc("get_portfolio_views");
+        try {
+            const { data, error } = await supabaseClient.rpc("get_portfolio_views");
 
-        if (error) {
-            console.error("Could not load portfolio views:", error.message);
-            return;
+            if (error) {
+                console.error("Could not load portfolio views:", error.message);
+                return;
+            }
+
+            displayViewCount(data);
+        } catch (error) {
+            console.error("Unexpected error while loading portfolio views:", error);
         }
-
-        displayViewCount(data);
     }
 
     async function registerPortfolioView() {
@@ -204,15 +213,21 @@ if ("IntersectionObserver" in window) {
             return;
         }
 
-        const { data, error } = await supabaseClient.rpc("increment_portfolio_views");
+        try {
+            const { data, error } = await supabaseClient.rpc("increment_portfolio_views");
 
-        if (error) {
-            console.error("Could not record portfolio view:", error.message);
+            if (error) {
+                console.error("Could not record portfolio view:", error.message);
+                await fetchPortfolioViews();
+                return;
+            }
+
+            displayViewCount(data);
+        } catch (error) {
+            console.error("Unexpected error while recording portfolio view:", error);
             await fetchPortfolioViews();
             return;
         }
-
-        displayViewCount(data);
 
         try {
             sessionStorage.setItem(sessionKey, "true");
