@@ -245,3 +245,106 @@ if ("IntersectionObserver" in window) {
         if (!document.hidden) fetchPortfolioViews();
     });
 })();
+
+
+/* =================================
+   GITHUB PUBLIC REPOSITORIES
+   Loads the account's public projects automatically.
+================================= */
+(() => {
+    const USERNAME = "SudeeraSupun";
+    const container = document.getElementById("githubRepositories");
+    if (!container) return;
+
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+
+    const projectKeywords = [
+        { terms: ["hotel"], selector: 'a[href*="Hotel-Management"]' },
+        { terms: ["flora", "plant"], selector: 'a[href*="github.com/SudeeraSupun"]' },
+        { terms: ["pawcare", "pet"], selector: 'a[href*="figma.com/design"]' }
+    ];
+
+    async function loadRepositories() {
+        try {
+            const response = await fetch(
+                `https://api.github.com/users/${USERNAME}/repos?type=owner&sort=updated&per_page=100`,
+                { headers: { "Accept": "application/vnd.github+json" } }
+            );
+
+            if (!response.ok) {
+                throw new Error(response.status === 403
+                    ? "GitHub API rate limit reached. Please open the GitHub profile to view all projects."
+                    : "Could not load GitHub repositories right now.");
+            }
+
+            const repositories = await response.json();
+            const publicRepos = repositories
+                .filter(repo => !repo.private)
+                .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+
+            // Point existing project buttons to matching repositories when available.
+            const cards = document.querySelectorAll(".project-card");
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                const match = publicRepos.find(repo => {
+                    const name = repo.name.toLowerCase();
+                    if (text.includes("hotel")) return name.includes("hotel");
+                    if (text.includes("flora") || text.includes("plant")) {
+                        return name.includes("flora") || name.includes("plant");
+                    }
+                    if (text.includes("pawcare") || text.includes("pet care")) {
+                        return name.includes("pawcare") || name.includes("pet");
+                    }
+                    return false;
+                });
+
+                const link = card.querySelector(".project-btn");
+                if (link && match) {
+                    link.href = match.html_url;
+                    link.innerHTML = 'View Source Code <span aria-hidden="true">↗</span>';
+                } else if (link && link.href.includes("Thenuka-Dissanayaka")) {
+                    link.href = `https://github.com/${USERNAME}`;
+                    link.innerHTML = 'Visit GitHub Profile <span aria-hidden="true">↗</span>';
+                }
+            });
+
+            if (!publicRepos.length) {
+                container.innerHTML = '<p class="github-error">No public repositories were found. Visit my GitHub profile for updates.</p>';
+                return;
+            }
+
+            container.innerHTML = publicRepos.map(repo => {
+                const description = repo.description || "Source code and project files available in this repository.";
+                const language = repo.language || "Not specified";
+                const updated = repo.updated_at
+                    ? new Date(repo.updated_at).toLocaleDateString(undefined, { year: "numeric", month: "short" })
+                    : "";
+                return `
+                    <article class="github-repo-card">
+                        <div class="github-repo-top">
+                            <h4>${escapeHTML(repo.name)}</h4>
+                            <span class="github-repo-visibility">PUBLIC</span>
+                        </div>
+                        <p>${escapeHTML(description)}</p>
+                        <div class="github-repo-meta">
+                            <span>● ${escapeHTML(language)}</span>
+                            <span>★ ${Number(repo.stargazers_count) || 0}</span>
+                            <span>⑂ ${Number(repo.forks_count) || 0}</span>
+                            <span>Updated ${escapeHTML(updated)}</span>
+                        </div>
+                        <a class="github-repo-link" href="${escapeHTML(repo.html_url)}"
+                           target="_blank" rel="noopener noreferrer">
+                            View Source Code <span aria-hidden="true">↗</span>
+                        </a>
+                    </article>`;
+            }).join("");
+        } catch (error) {
+            console.error("GitHub repository loading failed:", error);
+            container.innerHTML = `<p class="github-error">${escapeHTML(error.message)} <a href="https://github.com/${USERNAME}" target="_blank" rel="noopener noreferrer">Open GitHub Profile ↗</a></p>`;
+        }
+    }
+
+    loadRepositories();
+})();
