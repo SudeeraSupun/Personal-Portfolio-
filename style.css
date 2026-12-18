@@ -3171,3 +3171,129 @@ footer,
         animation: none;
     }
 }
+
+
+/* =========================================
+   GITHUB REPOSITORY SHOWCASE
+========================================= */
+.github-projects-panel {
+    margin: 34px 0 10px;
+    padding: 25px;
+    background: rgba(9, 12, 29, 0.88);
+    border: 1px solid rgba(132, 117, 255, 0.32);
+    border-radius: 23px;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+.github-projects-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.github-projects-heading h3 {
+    margin: 0;
+    color: #f8f6ff;
+    font-size: clamp(22px, 3vw, 30px);
+}
+.github-projects-heading h3 span {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.github-projects-intro {
+    margin: 12px 0 22px;
+    color: #a8a7c0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+.github-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+.github-repositories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+.github-repo-card {
+    min-width: 0;
+    padding: 18px;
+    background: linear-gradient(125deg, rgba(25, 26, 55, .94), rgba(11, 14, 32, .92));
+    border: 1px solid rgba(132, 117, 255, .23);
+    border-radius: 15px;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.github-repo-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(83, 216, 255, .65);
+    box-shadow: 0 12px 28px rgba(68, 85, 220, .15);
+}
+.github-repo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.github-repo-card h4 {
+    margin: 0;
+    color: #f4efff;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+.github-repo-visibility {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    color: #8fe8ff;
+    background: rgba(64, 205, 255, .09);
+    border: 1px solid rgba(64, 205, 255, .22);
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+}
+.github-repo-card p {
+    min-height: 42px;
+    margin: 0 0 13px;
+    color: #aaa9c3;
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+.github-repo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: #a8a7c0;
+    font-size: 10px;
+}
+.github-repo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #75dfff;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+.github-repo-link:hover { color: #fff; }
+.github-loading, .github-error {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 18px;
+    color: #aaa9c3;
+    background: rgba(15, 17, 39, .7);
+    border-radius: 12px;
+    font-size: 13px;
+}
+@media (max-width: 650px) {
+    .github-projects-panel { padding: 17px; }
+    .github-repositories-grid { grid-template-columns: 1fr; }
+    .github-projects-heading { align-items: flex-start; }
+}
